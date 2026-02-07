@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Tugas</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+
+        <!-- Form Tambah Tugas -->
+        <form id="todo-form" class="todo-form">
+            <div class="form-group">
+                <label for="todo-input">Nama Tugas</label>
+                <input type="text" id="todo-input" placeholder="Apa yang perlu dikerjakan?">
+                <span class="error-message" id="task-error"></span>
+            </div>
+            <div class="form-group">
+                <label for="date-input">Tanggal</label>
+                <input type="date" id="date-input">
+                <span class="error-message" id="date-error"></span>
+            </div>
+            <button type="submit" class="btn-add">Tambah Tugas</button>
+        </form>
+
+        <!-- Tombol Filter -->
+        <div class="filter-tabs">
+            <button class="filter-btn active" data-filter="all">
+                Semua <span class="count" id="all-count">0</span>
+            </button>
+            <button class="filter-btn" data-filter="pending">
+                Belum <span class="count" id="pending-count">0</span>
+            </button>
+            <button class="filter-btn" data-filter="completed">
+                Selesai <span class="count" id="completed-count">0</span>
+            </button>
+        </div>
+
+        <!-- Daftar Tugas -->
+        <ul id="todo-list" class="todo-list"></ul>
+
+        <!-- Kosong -->
+        <div id="empty-state" class="empty-state">
+            <div class="empty-icon">📝</div>
+            <h3>Belum ada tugas!</h3>
+            <p>Tambah tugas pertamamu di atas</p>
+        </div>
+
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
