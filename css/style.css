@@ -78,44 +78,43 @@ body {
     background: #9b7fc9;
 }
 
-/* filter */
-.filter-tabs {
+/* filter dropdown */
+.filter-container {
     display: flex;
-    gap: 5px;
+    gap: 15px;
     margin-bottom: 20px;
     background: white;
-    padding: 5px;
+    padding: 15px;
     border-radius: 10px;
 }
 
-.filter-btn {
+.filter-group {
     flex: 1;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #666;
+    font-size: 14px;
+}
+
+#filter-select,
+#filter-month {
+    width: 100%;
     padding: 10px;
-    background: none;
-    border: none;
-    color: #888;
+    border: 2px solid #e0d4f7;
     border-radius: 5px;
+    background: #faf8ff;
+    color: #333;
+    font-size: 14px;
     cursor: pointer;
 }
 
-.filter-btn:hover {
-    color: #333;
-}
-
-.filter-btn.active {
-    background: #b19cd9;
-    color: white;
-}
-
-.count {
-    background: rgba(0,0,0,0.1);
-    padding: 2px 8px;
-    border-radius: 10px;
-    font-size: 12px;
-}
-
-.filter-btn.active .count {
-    background: rgba(255,255,255,0.3);
+#filter-select:focus,
+#filter-month:focus {
+    outline: none;
+    border-color: #b19cd9;
 }
 
 /* todo list */

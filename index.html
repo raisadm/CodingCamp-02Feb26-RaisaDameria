@@ -24,17 +24,20 @@
             <button type="submit" class="btn-add">Tambah Tugas</button>
         </form>
 
-        <!-- Tombol Filter -->
-        <div class="filter-tabs">
-            <button class="filter-btn active" data-filter="all">
-                Semua <span class="count" id="all-count">0</span>
-            </button>
-            <button class="filter-btn" data-filter="pending">
-                Belum <span class="count" id="pending-count">0</span>
-            </button>
-            <button class="filter-btn" data-filter="completed">
-                Selesai <span class="count" id="completed-count">0</span>
-            </button>
+        <!-- Filter Dropdown -->
+        <div class="filter-container">
+            <div class="filter-group">
+                <label for="filter-select">Status:</label>
+                <select id="filter-select">
+                    <option value="all">Semua</option>
+                    <option value="pending">Belum Selesai</option>
+                    <option value="completed">Selesai</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="filter-month">Bulan:</label>
+                <input type="month" id="filter-month">
+            </div>
         </div>
 
         <!-- Daftar Tugas -->

@@ -8,14 +8,13 @@ var taskError = document.getElementById('task-error');
 var dateError = document.getElementById('date-error');
 var todoList = document.getElementById('todo-list');
 var emptyState = document.getElementById('empty-state');
-var filterButtons = document.querySelectorAll('.filter-btn');
-var allCount = document.getElementById('all-count');
-var pendingCount = document.getElementById('pending-count');
-var completedCount = document.getElementById('completed-count');
+var filterSelect = document.getElementById('filter-select');
+var filterMonth = document.getElementById('filter-month');
 
 // simpan tugas di array
 var todos = [];
 var currentFilter = 'all';
+var currentMonth = '';
 
 // tambah tugas
 function addTodo(text, date) {
@@ -27,7 +26,6 @@ function addTodo(text, date) {
     };
     todos.push(todo);
     renderTodos();
-    updateCounts();
 }
 
 // hapus tugas
@@ -40,7 +38,6 @@ function deleteTodo(id) {
     }
     todos = newTodos;
     renderTodos();
-    updateCounts();
 }
 
 // tandai selesai
@@ -51,7 +48,6 @@ function toggleTodo(id) {
         }
     }
     renderTodos();
-    updateCounts();
 }
 
 // tampilkan tugas
@@ -60,12 +56,33 @@ function renderTodos() {
     
     var filteredTodos = [];
     for (var i = 0; i < todos.length; i++) {
+        var todo = todos[i];
+        var statusMatch = false;
+        var monthMatch = false;
+        
+        // cek status filter
         if (currentFilter === 'all') {
-            filteredTodos.push(todos[i]);
-        } else if (currentFilter === 'pending' && !todos[i].completed) {
-            filteredTodos.push(todos[i]);
-        } else if (currentFilter === 'completed' && todos[i].completed) {
-            filteredTodos.push(todos[i]);
+            statusMatch = true;
+        } else if (currentFilter === 'pending' && !todo.completed) {
+            statusMatch = true;
+        } else if (currentFilter === 'completed' && todo.completed) {
+            statusMatch = true;
+        }
+        
+        // cek bulan filter
+        if (currentMonth === '') {
+            monthMatch = true;
+        } else {
+            // ambil bulan-tahun dari tanggal tugas (format: YYYY-MM)
+            var todoMonth = todo.date.substring(0, 7);
+            if (todoMonth === currentMonth) {
+                monthMatch = true;
+            }
+        }
+        
+        // masukkan jika cocok
+        if (statusMatch && monthMatch) {
+            filteredTodos.push(todo);
         }
     }
     
@@ -116,25 +133,6 @@ function renderTodos() {
     }
 }
 
-// update jumlah
-function updateCounts() {
-    var all = todos.length;
-    var pending = 0;
-    var completed = 0;
-    
-    for (var i = 0; i < todos.length; i++) {
-        if (todos[i].completed) {
-            completed++;
-        } else {
-            pending++;
-        }
-    }
-    
-    allCount.textContent = all;
-    pendingCount.textContent = pending;
-    completedCount.textContent = completed;
-}
-
 // submit form
 form.addEventListener('submit', function(e) {
     e.preventDefault();
@@ -175,20 +173,17 @@ form.addEventListener('submit', function(e) {
     dateInput.value = '';
 });
 
-// tombol filter
-for (var i = 0; i < filterButtons.length; i++) {
-    filterButtons[i].addEventListener('click', function() {
-        // hapus active dari semua
-        for (var j = 0; j < filterButtons.length; j++) {
-            filterButtons[j].classList.remove('active');
-        }
-        // tambah active ke yang diklik
-        this.classList.add('active');
-        currentFilter = this.getAttribute('data-filter');
-        renderTodos();
-    });
-}
+// dropdown filter status
+filterSelect.addEventListener('change', function() {
+    currentFilter = this.value;
+    renderTodos();
+});
+
+// filter bulan
+filterMonth.addEventListener('change', function() {
+    currentMonth = this.value;
+    renderTodos();
+});
 
 // mulai
 renderTodos();
-updateCounts();
